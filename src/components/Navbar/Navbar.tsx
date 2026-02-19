@@ -80,9 +80,7 @@ import { CartRes } from "@/interfaces/CartInterfaces";
                     {
                       session ? 
                       <>
-                    <Link href={"/profile"}>
-                      <DropdownMenuItem>Profile</DropdownMenuItem>
-                    </Link>
+                    
                     <Link href={"/wishlist"}>
                       <DropdownMenuItem>Wishlist</DropdownMenuItem>
                     </Link>
@@ -109,7 +107,8 @@ import { CartRes } from "@/interfaces/CartInterfaces";
                 <NavigationMenuLink asChild className="">
                   {
                     session && data &&
-                    <CartIcon serverCartNum={data?.numOfCartItems} cartId={data.data.cartOwner}/>
+                    <CartIcon serverCartNum={data?.numOfCartItems} cartId={data?.data?.cartOwner}/>
+
                   }
                 </NavigationMenuLink>
               </NavigationMenuItem>

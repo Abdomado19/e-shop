@@ -12,24 +12,33 @@ import Link from "next/link";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import CheckOutSession from "../CheckOutSession/CheckOutSession";
+import { useEffect } from "react"
+
 
 function Cart({ cartData }: { cartData: CartRes | null }) {
   const [cart, setCart] = useState<CartRes | null>(cartData || null);
   const [isLoading, setIsLoading] = useState(false);
   const [clearCartLoading, setClearCartLoading] = useState(false);
+  const [removingId, setRemovingId] = useState<string | null>(null)
 
 
-   dispatchEvent(new CustomEvent('cartUpdate', {detail: cart?.numOfCartItems ?? 0}))
+   useEffect(() => {
+  dispatchEvent(new CustomEvent("cartUpdate", {
+    detail: cart?.numOfCartItems ?? 0
+  }))
+}, [cart?.numOfCartItems])
 
-  async function deleteCartProduct(productId: string) {
-    setIsLoading(true);
-    const response: CartRes = await deleteProductAction(productId);
-    if (response.status == "success") {
-      setCart(response);
-      dispatchEvent(new CustomEvent('cartUpdate', {detail: response.numOfCartItems}))
-    }
-    setIsLoading(false);
+
+async function deleteCartProduct(productId: string) {
+  setRemovingId(productId)
+  const response: CartRes = await deleteProductAction(productId)
+  if (response.status === "success") {
+    setCart(response)
+    dispatchEvent(new CustomEvent("cartUpdate", { detail: response.numOfCartItems }))
   }
+  setRemovingId(null)
+}
+
 
   async function clearCart() {
     setClearCartLoading(true);
@@ -59,6 +68,7 @@ function Cart({ cartData }: { cartData: CartRes | null }) {
           <div className="grid grid-cols-1 lg:grid-cols-3 items-start gap-4">
             <div className="lg:col-span-2 ">
               {cart.data?.products?.map((item) => {
+
                 return (
                   <div
                     key={item._id}
@@ -117,15 +127,16 @@ function Cart({ cartData }: { cartData: CartRes | null }) {
                           </button>
                         </div>
                         <button
-                          className="text-red-600 cursor-pointer"
-                          onClick={() => deleteCartProduct(item.product.id)}
-                        >
-                          {isLoading ? (
-                            <Loader2 className="animate-spin" />
-                          ) : (
-                            "Remove"
-                          )}
-                        </button>
+  className="text-red-600 cursor-pointer"
+  onClick={() => deleteCartProduct(item.product.id)}
+>
+  {removingId === item.product.id ? (
+    <Loader2 className="animate-spin" />
+  ) : (
+    "Remove"
+  )}
+                      </button>
+
                       </div>
                     </div>
                   </div>
