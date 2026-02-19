@@ -27,9 +27,7 @@ if (!data || data.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20">
         <h2 className="text-2xl font-bold mb-4">Your Wishlist is Empty</h2>
-        <Button className="mx-auto block">
-              <Link href={"/products"}>add your favorite items</Link>
-            </Button>
+        
       </div>
     )
   }
